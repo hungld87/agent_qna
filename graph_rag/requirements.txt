@@ -1,0 +1,10 @@
+graphrag
+openai>=1.0.0
+python-dotenv
+sentence-transformers
+qdrant-client
+neo4j
+numpy
+fastmcp
+fastapi
+uvicorn[standard]

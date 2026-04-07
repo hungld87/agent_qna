@@ -1,0 +1,173 @@
+# SRS - Phan mem Tro ly AI Da Nguon Tri Thuc
+
+## 1. Gioi thieu
+### 1.1 Muc dich tai lieu
+Tai lieu nay dac ta yeu cau phan mem (Software Requirements Specification - SRS) cho he thong Tro ly AI Da Nguon Tri Thuc. Muc tieu la xac dinh ro pham vi, chuc nang, rang buoc ky thuat va tieu chi nghiem thu de cac ben lien quan (PO, BA, Dev, QA, Ops) co chung mot cach hieu.
+
+### 1.2 Pham vi san pham
+He thong cho phep nguoi dung dat cau hoi va nhan cau tra loi tong hop tu nhieu nguon:
+- Tri nho hoi thoai ngan han va dai han
+- Tai lieu noi bo (index vector)
+- Do thi tri thuc (graph)
+- Cong cu ngoai (tim kiem web, trich xuat, tom tat)
+
+San pham huong den cac nhom nguoi dung doanh nghiep can truy van thong tin nhanh, co ngu canh va co kha nang mo rong.
+
+### 1.3 Dinh nghia va tu viet tat
+- SRS: Software Requirements Specification
+- LLM: Large Language Model
+- RAG: Retrieval Augmented Generation
+- GraphRAG: Ket hop truy xuat vector va tri thuc do thi
+- API: Application Programming Interface
+- SLA: Service Level Agreement
+
+### 1.4 Tai lieu tham chieu
+- Kien truc backend FastAPI
+- Quy uoc API REST noi bo
+- Chinh sach bao mat va quan ly bi mat
+
+## 2. Tong quan he thong
+### 2.1 Nhom nguoi dung muc tieu
+- Nguoi dung cuoi: dat cau hoi, xem cau tra loi, xem lich su hoi dap
+- Quan tri he thong: cau hinh model, nguon du lieu, giam sat he thong
+- Ky su du lieu/van hanh: cap nhat index, kiem soat chat luong du lieu
+
+### 2.2 Gia tri kinh doanh
+- Giam thoi gian tim kiem thong tin
+- Tang do chinh xac nho ket hop nhieu nguon
+- Ho tro quyet dinh nhanh trong van hanh va nghiep vu
+
+### 2.3 Gia dinh va phu thuoc
+- Co ket noi den dich vu LLM (Azure/OpenAI)
+- Co ha tang luu tru vector va graph (Qdrant/Neo4j)
+- Du lieu dau vao da duoc chuan hoa toi thieu
+
+## 3. Yeu cau chuc nang
+### FR-01 Dang nhap va xac thuc
+He thong phai ho tro xac thuc nguoi dung truoc khi truy cap cac tinh nang chinh.
+
+### FR-02 Hoi dap theo ngu canh
+Nguoi dung co the gui cau hoi tu giao dien chat va nhan cau tra loi theo ngu canh hoi thoai hien tai.
+
+### FR-03 Truy xuat ket hop Vector + Graph
+He thong phai trich xuat thong tin lien quan tu vector store va graph store, sau do hop nhat ngu canh de sinh cau tra loi.
+
+### FR-04 Quan ly tri nho hoi thoai
+He thong phai luu tri nho ngan han theo phien va tri nho dai han theo nguoi dung/de tai.
+
+### FR-05 Truy vet nguon thong tin
+Moi cau tra loi phai co metadate ve nguon (tai lieu/chunk/nut graph) de ho tro kiem chung.
+
+### FR-06 Index tai lieu
+He thong phai cho phep index tai lieu text theo lo va cap nhat bo sung.
+
+### FR-07 Quan ly cong cu
+He thong phai cho phep bat/tat cong cu (web search, summarize, browser) theo cau hinh.
+
+### FR-08 API hoi dap
+He thong cung cap API de gui cau hoi, nhan cau tra loi, lay lich su hoi dap.
+
+### FR-09 Xu ly loi va fallback
+Khi mot nguon retrieval khong san sang, he thong phai fallback sang nguon con lai va thong bao muc tin cay.
+
+### FR-10 Quan tri cau hinh
+Quan tri vien co the cau hinh model, top-k retrieval, nguong diem, timeout qua file moi truong hoac trang quan tri.
+
+## 4. Yeu cau phi chuc nang
+### NFR-01 Hieu nang
+- Thoi gian phan hoi trung binh <= 8 giay voi 95% truy van thong thuong
+- Thoi gian index 1MB van ban <= 60 giay trong dieu kien binh thuong
+
+### NFR-02 Kha dung
+- SLA toi thieu 99.5%/thang cho API hoi dap
+- Co co che healthcheck cho Redis, Elasticsearch, Qdrant, Neo4j
+
+### NFR-03 Bao mat
+- Khong luu plaintext key trong ma nguon
+- Ho tro quan ly bi mat qua bien moi truong
+- Log an danh hoa thong tin nhay cam
+
+### NFR-04 Kha nang mo rong
+- Co the mo rong doc ngang API layer
+- Ho tro thay doi model embedding/LLM khong can sua logic nghiep vu co loi
+
+### NFR-05 Kha nang quan sat
+- Co log co cau truc
+- Co metric so luong request, latency, error rate, token usage
+- Co tracing cho luong xu ly retrieval va generation
+
+### NFR-06 Tuong thich
+- He thong van hanh duoc tren macOS/Linux
+- Cung cap docker-compose cho moi truong local
+
+## 5. Yeu cau giao dien va tich hop
+### 5.1 Giao dien nguoi dung
+- Cua so chat hien thi lich su va trang thai dang xu ly
+- Ho tro hien thi nguon tham chieu cho tung cau tra loi
+
+### 5.2 API backend
+- POST /agent/ask: nhan cau hoi, tra cau tra loi
+- GET /agent/history: lay lich su hoi dap
+- POST /agent/index: kich hoat index bo du lieu
+
+### 5.3 Tich hop ben ngoai
+- Azure OpenAI cho generation va extraction
+- Qdrant cho vector retrieval
+- Neo4j cho graph retrieval
+
+## 6. Mo hinh du lieu muc cao
+### 6.1 Thuc the chinh
+- UserSession: thong tin phien chat
+- Message: noi dung hoi dap
+- TextUnit: doan van ban da chunk
+- Entity/Relationship/Claim: thanh phan graph
+- RetrievalRecord: ket qua retrieval va diem lien quan
+
+### 6.2 Rang buoc du lieu
+- Moi TextUnit phai co id duy nhat
+- Moi Entity phai co ten chuan hoa
+- Moi Relationship phai co source va target hop le
+
+## 7. Use case chinh
+### UC-01 Hoi dap tai lieu noi bo
+1. Nguoi dung gui cau hoi.
+2. He thong embedding cau hoi.
+3. He thong truy xuat top-k vector + mo rong graph lien quan.
+4. He thong sinh cau tra loi + nguon tham chieu.
+5. Giao dien hien thi ket qua.
+
+### UC-02 Dieu tra su co phuc hop
+1. Nguoi dung dat cau hoi lien chuoi su kien.
+2. He thong truy xuat cac entity va quan he theo graph.
+3. He thong tom tat theo logic nguyen nhan-ket qua.
+
+### UC-03 Cap nhat tri thuc
+1. Quan tri vien nap tai lieu moi.
+2. He thong chunk, trich xuat, index vao Qdrant/Neo4j.
+3. He thong cap nhat trang thai index.
+
+## 8. Tieu chi chap nhan
+- AC-01: Hoi dap thanh cong voi tai lieu da index, co nguon tham chieu.
+- AC-02: Truy van can lap luan qua nhieu thuc the tra ket qua dung logic.
+- AC-03: Neu graph hoac vector tam thoi loi, he thong van phan hoi voi fallback ro rang.
+- AC-04: Tieu chi hieu nang NFR-01 dat trong bo test nghiem thu.
+
+## 9. Rui ro va giam thieu
+- Rui ro chat luong trich xuat entity khong on dinh: bo sung prompt template va validation.
+- Rui ro chi phi token cao: gioi han context, cache, va toi uu retrieval.
+- Rui ro lech cau hinh moi truong: chuan hoa .env va script kiem tra startup.
+
+## 10. Ke hoach kiem thu
+- Test don vi: embedding, parser, store adapters
+- Test tich hop: index -> retrieval -> answer
+- Test tai: 50-100 request dong thoi
+- Test hoi quy: bo cau hoi chuan co dap an mong doi
+
+## 11. Phu luc
+### 11.1 Yeu cau moi truong toi thieu
+- Python 3.11+
+- Docker va Docker Compose
+- Qdrant, Neo4j, Redis, Elasticsearch
+
+### 11.2 Quy uoc version tai lieu
+- v1.0: Phien ban khoi tao

@@ -1,0 +1,24 @@
+[project]
+name = "graph-rag-hybrid"
+version = "0.1.0"
+description = "GraphRAG-style hybrid flow with Azure OpenAI, Neo4j and Qdrant"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "graphrag",
+  "openai>=1.0.0",
+  "python-dotenv",
+  "sentence-transformers",
+  "qdrant-client",
+  "neo4j",
+  "numpy"
+]
+
+[project.scripts]
+graph-rag-flow = "graph_rag.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
